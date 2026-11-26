@@ -38,11 +38,11 @@ export function getKeyLabelTexture(
 
     if (variant === 'digit') {
       // Digit printed cleanly on the left side, leaving the right side for 3D Braille dots
-      ctx.font = '700 200px Inter, ui-sans-serif, system-ui, -apple-system, sans-serif'
+      ctx.font = '700 200px "Space Grotesk", system-ui, sans-serif'
       ctx.fillText(label, canvasWidth * 0.23, canvasHeight * 0.52, canvasWidth * 0.34)
     } else {
       // Crisp bold BRANCO, CORRIGE, and CONFIRMA labels at matching physical scale
-      ctx.font = '800 72px Inter, ui-sans-serif, system-ui, -apple-system, sans-serif'
+      ctx.font = '700 72px "Space Grotesk", system-ui, sans-serif'
       ctx.fillText(label, canvasWidth / 2, canvasHeight * 0.5, canvasWidth * 0.84)
     }
   }
