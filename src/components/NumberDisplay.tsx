@@ -7,9 +7,17 @@ export function NumberDisplay() {
   const value = useKeypadStore((state) => state.value)
   const status = useKeypadStore((state) => state.status)
   const categoryIndex = useKeypadStore((state) => state.votes.length)
+  const submission = useKeypadStore((state) => state.submission)
 
   const category = data[categoryIndex]
+  const isFinished = submission === 'saved'
   const candidate = category?.candidatos[Number(value) - 1]
+  const title = category?.titulo ?? {
+    voting: 'Nenhuma categoria disponível',
+    saving: 'Salvando votos…',
+    saved: 'FIM',
+    error: 'Não foi possível salvar os votos',
+  }[submission]
 
   const display = category && (
     <div
@@ -39,15 +47,23 @@ export function NumberDisplay() {
 
   return (
     <div className="@container flex w-full flex-col gap-9 lg:gap-14 [@media(max-height:640px)]:gap-5">
-      <header className="text-left">
+      <header className={category ? 'text-left' : 'text-center'}>
         {category && (
           <p className={labelClassName}>
             Categoria {categoryIndex + 1} de {data.length}
           </p>
         )}
-        <h1 aria-live="polite" className="wrap-break-word text-2xl leading-tight font-semibold lg:text-3xl [@media(max-height:640px)]:text-xl">
-          {category?.titulo ?? (data.length ? 'Fim da votação' : 'Nenhuma categoria disponível')}
+        <h1
+          aria-live="polite"
+          className={isFinished
+            ? 'text-6xl leading-none font-bold lg:text-8xl [@media(max-height:640px)]:text-5xl'
+            : 'wrap-break-word text-2xl leading-tight font-semibold lg:text-3xl [@media(max-height:640px)]:text-xl'}
+        >
+          {title}
         </h1>
+        {submission === 'error' && (
+          <p className="mt-2 text-sm text-neutral-600">Pressione Confirma ou Enter para tentar novamente.</p>
+        )}
       </header>
       {display}
     </div>
